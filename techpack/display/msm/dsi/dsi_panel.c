@@ -429,8 +429,8 @@ static int dsi_panel_gpio_request(struct dsi_panel *panel)
 		rc = gpio_request(r_config->panel_te_esd_gpio, "panel_te_esd_gpio");
 		if (rc)
 			DSI_ERR("request for  panel_te_esd_gpio failed, rc=%d", rc);
+		gpio_direction_input(r_config->panel_te_esd_gpio);
 	}
-	gpio_direction_input(r_config->panel_te_esd_gpio);
 #endif
 
 #ifdef OPLUS_FEATURE_ADFR
@@ -4698,7 +4698,9 @@ int dsi_panel_drv_init(struct dsi_panel *panel,
 		goto error_vreg_put;
 	}
 
+	pr_info("dsi_panel: [%s] drv_init: start gpio_request\n", panel->name);
 	rc = dsi_panel_gpio_request(panel);
+	pr_info("dsi_panel: [%s] drv_init: gpio_request rc=%d\n", panel->name, rc);
 	if (rc) {
 		DSI_ERR("[%s] failed to request gpios, rc=%d\n", panel->name,
 		       rc);
@@ -4712,7 +4714,9 @@ int dsi_panel_drv_init(struct dsi_panel *panel,
 		goto error_pinctrl_deinit;
 	}
 
+	pr_info("dsi_panel: [%s] drv_init: before bl_register\n", panel->name);
 	rc = dsi_panel_bl_register(panel);
+	pr_info("dsi_panel: [%s] drv_init: bl_register rc=%d\n", panel->name, rc);
 	if (rc) {
 		if (rc != -EPROBE_DEFER)
 			DSI_ERR("[%s] failed to register backlight, rc=%d\n",
@@ -4720,6 +4724,7 @@ int dsi_panel_drv_init(struct dsi_panel *panel,
 		goto error_gpio_release;
 	}
 
+	pr_info("dsi_panel: [%s] drv_init: done\n", panel->name);
 	goto exit;
 
 error_gpio_release:
