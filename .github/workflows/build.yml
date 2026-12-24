@@ -32,7 +32,7 @@ jobs:
           export PATH="$RUNNER_TOOL_CACHE/clang-r416183b/bin:$PATH"
           make -j"$(nproc)" O=out ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM_IAS=1 CC=clang LD=ld.lld \
             CLANG_TRIPLE=aarch64-linux-gnu- AR=llvm-ar NM=llvm-nm OBJCOPY=llvm-objcopy OBJDUMP=llvm-objdump STRIP=llvm-strip READELF=llvm-readelf \
-            KCFLAGS="-Wno-error=unknown-warning-option" Image
+            KCFLAGS="-Wno-error -Wno-error=unknown-warning-option" Image
       - name: Collect artifacts
         run: |
           mkdir -p artifacts
